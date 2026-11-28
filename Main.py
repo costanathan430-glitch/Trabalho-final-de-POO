@@ -1,58 +1,114 @@
-from biblioteca import Biblioteca
-#chamo criar_acervo_inicial e salvo em uma variavel
+import os
+from datetime import datetime
 from acervo import criar_acervo_inicial
+from biblioteca import Biblioteca
 
-acervos = criar_acervo_inicial()
- 
- #criar funcao pra digitar a data para o sistema
- 
-while True:
-    print("\n BIBLIOTECA \n")
-    print("Ver acervo (1) ")
-    print("Cadastrar usuario (2) ")
-    print("Pegar emprestado (3) ")
-    print("Devolver livro (4) ")
-    print("Ver livros em atraso (5) ")
-    print("Ver livros emprestados (6) ")
-    print("Sair do sistema (7) ")
 
+def ler_inteiro(mensagem):
+    while True:
+        try:
+            return int(input(mensagem))
+        except ValueError:
+            print("[ERRO] Digite um número inteiro válido.")
+
+
+def pedir_data(arquivo_data):
+    data_anterior = None
     try:
-        opcao = int(input("Escolha uma opcao: "))
-        if opcao == 1:
-            print(acervos)
-         #print dos livros
-         
-        elif opcao == 2:
-            nome = imput ("digite seu usuario: ")
-        #puxa a biblioteca para cadastrar o usuario
+        with open(arquivo_data, "r", encoding="utf-8") as f:
+            conteudo = f.read().strip()
+            if conteudo:
+                data_anterior = datetime.strptime(conteudo, "%d/%m/%Y").date()
+                print(f"Último início registrado: {data_anterior.strftime('%d/%m/%Y')}")
+    except FileNotFoundError:
+        print("Primeiro dia de uso (nenhuma data registrada ainda).")
+
+    while True:
+        entrada = input("Digite a data de hoje (dd/mm/aaaa): ").strip()
+        try:
+            data_nova = datetime.strptime(entrada, "%d/%m/%Y").date()
+        except ValueError:
+            print("[ERRO] Data inválida. Use o formato dd/mm/aaaa.")
+            continue
+        if data_anterior is not None and data_nova < data_anterior:
+            print(
+                f"[ERRO] A data não pode ser anterior a "
+                f"{data_anterior.strftime('%d/%m/%Y')}."
+            )
+            continue
+        break
+
+    with open(arquivo_data, "w", encoding="utf-8") as f:
+        f.write(data_nova.strftime("%d/%m/%Y"))
+    return data_nova
 
 
-        elif opcao == 3:
-            nome = input("Usuario: ")
-            livro = input("Livro desejado: ")
-        # puxa o usuario e busca o livro e guarda no emprestado
+def menu():
+    pasta_base = os.path.dirname(os.path.abspath(__file__))
+    arquivo_data = os.path.join(pasta_base, "data_biblioteca.txt")
+    arquivo_estado = os.path.join(pasta_base, "dados_biblioteca.json")
 
-        elif opcao == 4:
-            nome = input("Usuario:")
-            livro = input("Livro pra devolver")
-        #puxa o usuario e o livro que tem emprestado e devolve
+    acervo_inicial = criar_acervo_inicial()
+    data_hoje = pedir_data(arquivo_data)
 
-        elif opcao == 5:
-            nome = input("Usuario:")
-        #puxa o nome do usuario e seus livros em atraso só mostra os livros
+    if hasattr(Biblioteca, "carregar_ou_criar"):
+        bib = Biblioteca.carregar_ou_criar(acervo_inicial, data_hoje, arquivo=arquivo_estado)
+    else:
+        bib = Biblioteca(acervo_inicial, data_hoje)
 
-        elif opcao == 6:
-            nome = input("Usuario:")
-        #chama os emprestimos do usuario só mostra os livros e data de vencimento
+    while True:
+        print("\n" + "=" * 45)
+        print("BIBLIOTECA")
+        print("1 - Ver acervo")
+        print("2 - Cadastrar usuário")
+        print("3 - Pegar emprestado")
+        print("4 - Devolver livro")
+        print("5 - Ver livros em atraso")
+        print("6 - Ver livros emprestados")
+        print("7 - Pesquisar livro")
+        print("0 - Sair")
+        opcao = input("Escolha uma opção: ").strip()
 
-        elif opcao == 7:
-            print("fechando")
-            break
+        try:
+            if opcao == "1":
+                bib.exibir_acervo()
+            elif opcao == "2":
+                nome = input("Nome do usuário: ").strip()
+                bib.cadastrar_usuario(nome)
+                if hasattr(bib, "salvar_estado"):
+                    bib.salvar_estado(arquivo_estado)
+            elif opcao == "3":
+                nome = input("Usuário: ").strip()
+                livro = input("Livro desejado (título ou ISBN): ").strip()
+                bib.emprestar_livro(nome, livro)
+                if hasattr(bib, "salvar_estado"):
+                    bib.salvar_estado(arquivo_estado)
+            elif opcao == "4":
+                nome = input("Usuário: ").strip()
+                bib.exibir_emprestimos(nome)
+                livro = input("Livro para devolver (título ou ISBN): ").strip()
+                bib.devolver_livro(nome, livro)
+                if hasattr(bib, "salvar_estado"):
+                    bib.salvar_estado(arquivo_estado)
+            elif opcao == "5":
+                nome = input("Usuário: ").strip()
+                bib.exibir_atrasos(nome)
+            elif opcao == "6":
+                nome = input("Usuário: ").strip()
+                bib.exibir_emprestimos(nome)
+            elif opcao == "7":
+                termo = input("Digite parte do título, autor ou ISBN: ").strip()
+                bib.buscar_livro(termo)
+            elif opcao == "0":
+                if hasattr(bib, "salvar_estado"):
+                    bib.salvar_estado(arquivo_estado)
+                print("Até logo!")
+                break
+            else:
+                print("[ERRO] Opção inválida.")
+        except Exception as erro:
+            print(f"[ERRO] {erro}")
 
-        else:
-            printf("opcao invalida")
 
-    except ValueError:
-        print("Erro: digite uma opcao")
-
-            #pesquisar com busca parcial
+if __name__ == "__main__":
+    menu()
