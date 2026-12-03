@@ -40,14 +40,16 @@ Ao inicar, informe a data desejada, de preferencia a atual dd//mm/aaaa (a data i
 
 
 
-Estrutura do Projeto:
-├── main.py                  # Ponto de entrada do programa, interface CLI (menu) e controle de data
-├── modelos.py               # Definição das classes de domínio: Livro e Emprestimo
-├── biblioteca.py            # Definição da classe Biblioteca (regras de negócio e persistência JSON)
-├── acervo.py                # Módulo responsável por gerar a lista inicial de livros (20 obras)
-├── dados_biblioteca.json    # Arquivo gerado automaticamente para persistência do estado do sistema
-└── data_biblioteca.txt      # Arquivo gerado automaticamente para armazenar a última data utilizada
+Estrutura do Projeto (aquivos):
 
+main.py
+modelos.py
+biblioteca.py
+acervo.py
+dados_biblioteca.json
+data_biblioteca.txt
+
+*Arquivos .json e .txt serão criados após a saida esperada do operandor do sistema digitando o numero 0 que seleciona a opção de saida.
 
 
 
