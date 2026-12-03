@@ -7,7 +7,7 @@ Funcionalidades:
 
 -Registro Manual da Data: para melhor aproveitamento de todas funcionalidades, o registro antes de entrar no sistema é pedido que registre a data de acesso, para que possa ser calculado o necessario.
 
--Consulta de acervo: exibe todos os livros, com titulo, nome do autor, data de publicação e ISBN que é o numero de registro do livro, neste caso foi usado numeros ficticios.
+-Consulta de acervo: exibe todos os livros, com titulo, nome do autor, data de publicação e ISBN que é o numero de registro do livro, neste caso foram numeros ficticios.
 
 -Cadastro do Usuário: registra o nome de novos leitores no sistema com normalização de nomes e prevenção de duplicação.
 
