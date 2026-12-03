@@ -3,6 +3,9 @@
 Sistema de Gerenciamento de Biblioteca
 Projeto desenvolvido em Python para gerenciar uma biblioteca com acervo de livros fixo, com cadastro de usuario e controle de emprestimo e calculo de devolução incluindo atrasos, com persistencia de dados em arquivo JSON.
 
+
+
+
 Funcionalidades:
 
 -Registro Manual da Data: para melhor aproveitamento de todas funcionalidades, o registro antes de entrar no sistema é pedido que registre a data de acesso, para que possa ser calculado o necessario.
