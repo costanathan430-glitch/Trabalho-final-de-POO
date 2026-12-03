@@ -1,9 +1,8 @@
 import random
-
 from modelos import Livro
 
-def criar_acervo_inicial() -> list[Livro]:
 
+def criar_acervo_inicial() -> list[Livro]:
     dados = [
         ("Dom Casmurro", "Machado de Assis", "00", 1899),
         ("E Não sobrou nenhum", "Agatha Christie", "01", 1939),
@@ -29,6 +28,6 @@ def criar_acervo_inicial() -> list[Livro]:
 
     acervo = []
     for titulo, autor, isbn, ano in dados:
-        quantidade = random.randint(1,9)
+        quantidade = random.randint(3, 9)
         acervo.append(Livro(titulo, autor, isbn, ano, quantidade))
     return acervo
